@@ -1,9 +1,7 @@
-//your JS code here. If required.
-const ageInput = document.getElementById("age");
+const ageInput  = document.getElementById("age");
 const nameInput = document.getElementById("name");
-const btn = document.getElementById("btn");
+const form      = document.getElementById("voteForm");
 
-// Promise that resolves/rejects after a 4-second delay
 function checkAge(age, name) {
   return new Promise((resolve, reject) => {
     setTimeout(() => {
@@ -16,24 +14,20 @@ function checkAge(age, name) {
   });
 }
 
-btn.addEventListener("click", function (event) {
-  event.preventDefault(); // stop the form from actually submitting
+form.addEventListener("submit", function (event) {
+  event.preventDefault(); // prevent page reload
 
-  const ageValue = ageInput.value.trim();
+  const ageValue  = ageInput.value.trim();
   const nameValue = nameInput.value.trim();
 
-  // 1) Validation: empty inputs
+  // Validation: both fields must be filled
   if (ageValue === "" || nameValue === "") {
     alert("Please enter valid details.");
     return;
   }
 
-  // 2) Promise chain
+  // Promise chain
   checkAge(Number(ageValue), nameValue)
-    .then((message) => {
-      alert(message); // "Welcome, <name>. You can vote."
-    })
-    .catch((message) => {
-      alert(message); // "Oh sorry <name>. You aren't old enough."
-    });
+    .then((msg) => alert(msg))
+    .catch((msg) => alert(msg));
 });
